@@ -21,11 +21,10 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
+
+      - name: Install required SDK packages
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Generate Gradle Wrapper if missing
         run: |
@@ -42,3 +41,4 @@ jobs:
         with:
           name: PainelSahurVolume-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
